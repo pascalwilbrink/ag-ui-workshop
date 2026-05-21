@@ -1,0 +1,245 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  height: 100%;
+  overflow-y: auto;
+  padding: var(--sp-6);
+}
+
+// ---------- Result card ----------
+
+.result-card {
+  opacity: 0.4;
+  transition: opacity var(--dur-3) var(--ease-out);
+
+  &--visible {
+    opacity: 1;
+  }
+}
+
+.result-card__amount {
+  margin: var(--sp-1) 0 0;
+  font-size: var(--fs-4xl);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-tight);
+  color: var(--gf-info);
+  line-height: var(--lh-tight);
+}
+
+.calc-section {
+  background: var(--bg-elev-1);
+  border: 1px solid var(--line);
+  border-radius: var(--r-7);
+  box-shadow: var(--sh-2);
+  overflow: hidden;
+}
+
+// ---------- Header ----------
+
+.calc-header {
+  padding: var(--sp-6);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.calc-title {
+  margin: 0;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semi);
+  letter-spacing: var(--tracking-snug);
+  color: var(--ink);
+  line-height: var(--lh-snug);
+}
+
+// ---------- Body ----------
+
+.calc-body {
+  padding: var(--sp-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+
+// ---------- Fields ----------
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+
+  &--toggle {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.field__label {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--ink-3);
+}
+
+// ---------- Input ----------
+
+.input-group {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: var(--r-3);
+  background: var(--bg);
+  overflow: hidden;
+  height: var(--control-h-lg);
+  transition: border-color var(--dur-2) var(--ease-out),
+              box-shadow var(--dur-2) var(--ease-out);
+
+  &:focus-within {
+    border-color: var(--accent);
+    box-shadow: var(--sh-focus);
+  }
+}
+
+.input-group__prefix {
+  padding: 0 var(--sp-3);
+  font-size: var(--fs-sm);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  border-right: 1px solid var(--line);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  background: var(--bg-elev-1);
+}
+
+.input {
+  flex: 1;
+  height: 100%;
+  padding: 0 var(--sp-4);
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: var(--fs-md);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+
+  &::placeholder {
+    color: var(--ink-muted);
+  }
+
+  &::-webkit-inner-spin-button,
+  &::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+  }
+}
+
+// ---------- Segment group ----------
+
+.segment-group {
+  display: flex;
+  gap: var(--sp-1);
+}
+
+.segment {
+  flex: 1;
+  height: var(--control-h);
+  border: 1px solid var(--line);
+  border-radius: var(--r-3);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--ink-3);
+  background: var(--bg);
+  cursor: pointer;
+  transition: background var(--dur-1) var(--ease-out),
+              color var(--dur-1) var(--ease-out),
+              border-color var(--dur-1) var(--ease-out);
+
+  &:hover:not(.segment--active) {
+    background: var(--bg-elev-2);
+    color: var(--ink);
+  }
+
+  &--active {
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    border-color: color-mix(in oklch, var(--accent), transparent 60%);
+    font-weight: var(--fw-semi);
+  }
+
+  &:focus-visible {
+    box-shadow: var(--sh-focus);
+  }
+}
+
+// ---------- Toggle ----------
+
+.toggle-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  cursor: pointer;
+}
+
+.toggle {
+  width: 40px;
+  height: 22px;
+  border-radius: var(--r-pill);
+  background: var(--gf-fog);
+  border: none;
+  padding: 2px;
+  cursor: pointer;
+  transition: background var(--dur-2) var(--ease-out);
+  flex-shrink: 0;
+
+  &--on {
+    background: var(--accent);
+  }
+
+  &:focus-visible {
+    box-shadow: var(--sh-focus);
+  }
+}
+
+.toggle__knob {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--r-pill);
+  background: #fff;
+  box-shadow: var(--sh-1);
+  transition: transform var(--dur-2) var(--ease-spring);
+
+  .toggle--on & {
+    transform: translateX(18px);
+  }
+}
+
+// ---------- Result ----------
+
+.calc-result {
+  padding: var(--sp-6);
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  opacity: 0.4;
+  transition: opacity var(--dur-3) var(--ease-out);
+
+  &--visible {
+    opacity: 1;
+  }
+}
+
+.calc-result__amount {
+  margin: 0;
+  font-size: var(--fs-4xl);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-tight);
+  color: var(--ink);
+  line-height: var(--lh-tight);
+}

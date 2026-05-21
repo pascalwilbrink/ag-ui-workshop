@@ -1,0 +1,92 @@
+:host {
+  display: block;
+}
+
+.gf-acc__item {
+  border: 1px solid var(--line);
+  border-radius: var(--r-5);
+  background: var(--bg-elev-1);
+  overflow: hidden;
+}
+
+// ---------- Header button ----------
+
+.gf-acc__head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-5);
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--dur-1) var(--ease-out);
+
+  &:hover {
+    background: var(--bg-elev-2);
+  }
+
+  &:focus-visible {
+    box-shadow: var(--sh-focus);
+    outline: none;
+  }
+}
+
+.gf-acc__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--ink-muted);
+}
+
+.gf-acc__title {
+  flex: 1;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--ink);
+  line-height: var(--lh-snug);
+}
+
+.gf-acc__meta {
+  font-size: var(--fs-xs);
+  color: var(--ink-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.gf-acc__chev {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--ink-muted);
+  transition: transform var(--dur-2) var(--ease-out);
+
+  .gf-acc__item--open & {
+    transform: rotate(180deg);
+  }
+}
+
+// ---------- Collapsible body (grid-rows trick — no JS height needed) ----------
+
+.gf-acc__body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--dur-3) var(--ease-out);
+
+  .gf-acc__item--open & {
+    grid-template-rows: 1fr;
+  }
+}
+
+.gf-acc__body-inner {
+  overflow: hidden;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-loose);
+  color: var(--ink-3);
+  padding: 0 var(--sp-5);
+  transition: padding var(--dur-3) var(--ease-out);
+
+  .gf-acc__item--open & {
+    padding: var(--sp-4) var(--sp-5) var(--sp-5);
+  }
+}

@@ -1,0 +1,383 @@
+// ============================================================
+// GREY FOX CAPITAL — Design Tokens
+// Calm operations center · precision · quiet confidence
+// ============================================================
+
+// ---------- Color: Surfaces & Ink ----------
+$gf-paper:     oklch(0.972 0.006 80);
+$gf-paper-2:   oklch(0.955 0.008 80);
+$gf-paper-3:   oklch(0.935 0.009 80);
+$gf-bone:      oklch(0.905 0.010 78);
+$gf-fog:       oklch(0.860 0.010 78);
+$gf-mist:      oklch(0.770 0.010 80);
+$gf-stone:     oklch(0.580 0.010 80);
+$gf-graphite:  oklch(0.395 0.008 75);
+$gf-iron:      oklch(0.265 0.008 70);
+$gf-onyx:      oklch(0.165 0.008 65);
+
+// ---------- Brand accent: "Fox" ----------
+$gf-fox-50:    oklch(0.965 0.020 55);
+$gf-fox-100:   oklch(0.930 0.045 55);
+$gf-fox-200:   oklch(0.880 0.080 52);
+$gf-fox-300:   oklch(0.815 0.115 50);
+$gf-fox-400:   oklch(0.745 0.140 48);
+$gf-fox-500:   oklch(0.665 0.155 46);
+$gf-fox-600:   oklch(0.585 0.150 42);
+$gf-fox-700:   oklch(0.495 0.130 40);
+$gf-fox-800:   oklch(0.400 0.100 38);
+$gf-fox-900:   oklch(0.305 0.075 38);
+
+// ---------- Status ----------
+$gf-positive:     oklch(0.620 0.090 155);
+$gf-positive-bg:  oklch(0.945 0.030 155);
+$gf-alert:        oklch(0.700 0.130 80);
+$gf-alert-bg:     oklch(0.950 0.040 85);
+$gf-critical:     oklch(0.555 0.165 28);
+$gf-critical-bg:  oklch(0.945 0.030 32);
+$gf-info:         oklch(0.530 0.080 235);
+$gf-info-bg:      oklch(0.945 0.020 235);
+
+// ---------- Typography ----------
+$font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+$font-sans:    "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+$font-mono:    "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+$fs-3xs:  10px;
+$fs-2xs:  11px;
+$fs-xs:   12px;
+$fs-sm:   13px;
+$fs-base: 14px;
+$fs-md:   15px;
+$fs-lg:   17px;
+$fs-xl:   20px;
+$fs-2xl:  24px;
+$fs-3xl:  30px;
+$fs-4xl:  38px;
+$fs-5xl:  52px;
+$fs-6xl:  72px;
+
+$lh-tight: 1.1;
+$lh-snug:  1.25;
+$lh-base:  1.5;
+$lh-loose: 1.65;
+
+$tracking-tight:   -0.02em;
+$tracking-snug:    -0.01em;
+$tracking-base:    0em;
+$tracking-wide:    0.04em;
+$tracking-mono:    0.02em;
+$tracking-eyebrow: 0.14em;
+
+$fw-regular: 400;
+$fw-medium:  500;
+$fw-semi:    600;
+$fw-bold:    700;
+
+// ---------- Spacing (8pt with halves) ----------
+$sp-0:  0;
+$sp-1:  4px;
+$sp-2:  8px;
+$sp-3:  12px;
+$sp-4:  16px;
+$sp-5:  20px;
+$sp-6:  24px;
+$sp-8:  32px;
+$sp-10: 40px;
+$sp-12: 48px;
+$sp-16: 64px;
+$sp-20: 80px;
+$sp-24: 96px;
+
+// ---------- Radii ----------
+$r-1:   4px;
+$r-2:   6px;
+$r-3:   8px;
+$r-4:   10px;
+$r-5:   12px;
+$r-6:   14px;
+$r-7:   18px;
+$r-8:   22px;
+$r-pill: 999px;
+
+// ---------- Control sizes ----------
+$control-h-sm: 28px;
+$control-h:    36px;
+$control-h-lg: 44px;
+$control-h-xl: 52px;
+
+// ---------- Motion ----------
+$ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
+$ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+$ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+$dur-1: 120ms;
+$dur-2: 180ms;
+$dur-3: 260ms;
+$dur-4: 420ms;
+
+// ============================================================
+// CSS custom property emission — light & dark
+// ============================================================
+
+@mixin gf-light-vars {
+  --gf-paper:        #{$gf-paper};
+  --gf-paper-2:      #{$gf-paper-2};
+  --gf-paper-3:      #{$gf-paper-3};
+  --gf-bone:         #{$gf-bone};
+  --gf-fog:          #{$gf-fog};
+  --gf-mist:         #{$gf-mist};
+  --gf-stone:        #{$gf-stone};
+  --gf-graphite:     #{$gf-graphite};
+  --gf-iron:         #{$gf-iron};
+  --gf-onyx:         #{$gf-onyx};
+
+  --gf-fox-50:       #{$gf-fox-50};
+  --gf-fox-100:      #{$gf-fox-100};
+  --gf-fox-200:      #{$gf-fox-200};
+  --gf-fox-300:      #{$gf-fox-300};
+  --gf-fox-400:      #{$gf-fox-400};
+  --gf-fox-500:      #{$gf-fox-500};
+  --gf-fox-600:      #{$gf-fox-600};
+  --gf-fox-700:      #{$gf-fox-700};
+  --gf-fox-800:      #{$gf-fox-800};
+  --gf-fox-900:      #{$gf-fox-900};
+
+  --gf-positive:     #{$gf-positive};
+  --gf-positive-bg:  #{$gf-positive-bg};
+  --gf-alert:        #{$gf-alert};
+  --gf-alert-bg:     #{$gf-alert-bg};
+  --gf-critical:     #{$gf-critical};
+  --gf-critical-bg:  #{$gf-critical-bg};
+  --gf-info:         #{$gf-info};
+  --gf-info-bg:      #{$gf-info-bg};
+
+  --bg:              var(--gf-paper);
+  --bg-elev-1:       var(--gf-paper-2);
+  --bg-elev-2:       var(--gf-paper-3);
+  --bg-inverse:      var(--gf-onyx);
+  --line:            var(--gf-bone);
+  --line-soft:       color-mix(in oklch, var(--gf-bone), transparent 50%);
+  --line-strong:     var(--gf-fog);
+  --ink:             var(--gf-onyx);
+  --ink-2:           var(--gf-iron);
+  --ink-3:           var(--gf-graphite);
+  --ink-muted:       var(--gf-stone);
+  --ink-soft:        var(--gf-mist);
+  --ink-inverse:     var(--gf-paper);
+  --accent:          var(--gf-fox-600);
+  --accent-hover:    var(--gf-fox-700);
+  --accent-soft:     var(--gf-fox-100);
+  --accent-ink:      var(--gf-fox-900);
+  --focus-ring:      color-mix(in oklch, var(--gf-fox-500), transparent 55%);
+
+  --sh-0:     0 0 0 1px var(--line);
+  --sh-1:     0 1px 0 0 var(--line-soft), 0 1px 2px -1px oklch(0 0 0 / 0.04);
+  --sh-2:     0 1px 0 0 var(--line-soft), 0 4px 12px -4px oklch(0 0 0 / 0.06);
+  --sh-3:     0 1px 0 0 var(--line-soft), 0 12px 32px -8px oklch(0 0 0 / 0.10);
+  --sh-4:     0 1px 0 0 var(--line-soft), 0 24px 64px -16px oklch(0 0 0 / 0.14);
+  --sh-focus: 0 0 0 3px var(--focus-ring);
+  --sh-inset: inset 0 0 0 1px var(--line);
+}
+
+@mixin gf-dark-vars {
+  --gf-paper:        oklch(0.165 0.008 65);
+  --gf-paper-2:      oklch(0.205 0.009 65);
+  --gf-paper-3:      oklch(0.245 0.010 65);
+  --gf-bone:         oklch(0.295 0.010 68);
+  --gf-fog:          oklch(0.345 0.010 70);
+  --gf-mist:         oklch(0.460 0.010 72);
+  --gf-stone:        oklch(0.620 0.010 75);
+  --gf-graphite:     oklch(0.760 0.010 78);
+  --gf-iron:         oklch(0.870 0.008 80);
+  --gf-onyx:         oklch(0.965 0.006 82);
+
+  --bg:              var(--gf-paper);
+  --bg-elev-1:       var(--gf-paper-2);
+  --bg-elev-2:       var(--gf-paper-3);
+  --bg-inverse:      oklch(0.965 0.006 82);
+  --line:            var(--gf-bone);
+  --line-soft:       color-mix(in oklch, var(--gf-bone), transparent 55%);
+  --line-strong:     var(--gf-fog);
+  --ink:             var(--gf-onyx);
+  --ink-2:           var(--gf-iron);
+  --ink-3:           var(--gf-graphite);
+  --ink-muted:       var(--gf-stone);
+  --ink-soft:        var(--gf-mist);
+  --ink-inverse:     oklch(0.165 0.008 65);
+
+  --accent:          var(--gf-fox-400);
+  --accent-hover:    var(--gf-fox-300);
+  --accent-soft:     color-mix(in oklch, var(--gf-fox-500), transparent 80%);
+  --accent-ink:      var(--gf-fox-200);
+  --focus-ring:      color-mix(in oklch, var(--gf-fox-400), transparent 55%);
+
+  --gf-positive-bg:  color-mix(in oklch, #{$gf-positive}, transparent 82%);
+  --gf-alert-bg:     color-mix(in oklch, #{$gf-alert}, transparent 82%);
+  --gf-critical-bg:  color-mix(in oklch, #{$gf-critical}, transparent 82%);
+  --gf-info-bg:      color-mix(in oklch, #{$gf-info}, transparent 82%);
+
+  --sh-1: 0 1px 0 0 oklch(1 0 0 / 0.02), 0 1px 2px -1px oklch(0 0 0 / 0.4);
+  --sh-2: 0 1px 0 0 oklch(1 0 0 / 0.02), 0 6px 16px -4px oklch(0 0 0 / 0.45);
+  --sh-3: 0 1px 0 0 oklch(1 0 0 / 0.03), 0 16px 40px -10px oklch(0 0 0 / 0.55);
+  --sh-4: 0 1px 0 0 oklch(1 0 0 / 0.04), 0 30px 80px -20px oklch(0 0 0 / 0.65);
+}
+
+// ============================================================
+// Root emission
+// ============================================================
+
+:root {
+  @include gf-light-vars;
+
+  --font-display: #{$font-display};
+  --font-sans:    #{$font-sans};
+  --font-mono:    #{$font-mono};
+
+  --fs-3xs: #{$fs-3xs};
+  --fs-2xs: #{$fs-2xs};
+  --fs-xs:  #{$fs-xs};
+  --fs-sm:  #{$fs-sm};
+  --fs-base:#{$fs-base};
+  --fs-md:  #{$fs-md};
+  --fs-lg:  #{$fs-lg};
+  --fs-xl:  #{$fs-xl};
+  --fs-2xl: #{$fs-2xl};
+  --fs-3xl: #{$fs-3xl};
+  --fs-4xl: #{$fs-4xl};
+  --fs-5xl: #{$fs-5xl};
+  --fs-6xl: #{$fs-6xl};
+
+  --lh-tight: #{$lh-tight};
+  --lh-snug:  #{$lh-snug};
+  --lh-base:  #{$lh-base};
+  --lh-loose: #{$lh-loose};
+
+  --tracking-tight:   #{$tracking-tight};
+  --tracking-snug:    #{$tracking-snug};
+  --tracking-base:    #{$tracking-base};
+  --tracking-wide:    #{$tracking-wide};
+  --tracking-mono:    #{$tracking-mono};
+  --tracking-eyebrow: #{$tracking-eyebrow};
+
+  --fw-regular: #{$fw-regular};
+  --fw-medium:  #{$fw-medium};
+  --fw-semi:    #{$fw-semi};
+  --fw-bold:    #{$fw-bold};
+
+  --sp-0:  #{$sp-0};
+  --sp-1:  #{$sp-1};
+  --sp-2:  #{$sp-2};
+  --sp-3:  #{$sp-3};
+  --sp-4:  #{$sp-4};
+  --sp-5:  #{$sp-5};
+  --sp-6:  #{$sp-6};
+  --sp-8:  #{$sp-8};
+  --sp-10: #{$sp-10};
+  --sp-12: #{$sp-12};
+  --sp-16: #{$sp-16};
+  --sp-20: #{$sp-20};
+  --sp-24: #{$sp-24};
+
+  --r-1:   #{$r-1};
+  --r-2:   #{$r-2};
+  --r-3:   #{$r-3};
+  --r-4:   #{$r-4};
+  --r-5:   #{$r-5};
+  --r-6:   #{$r-6};
+  --r-7:   #{$r-7};
+  --r-8:   #{$r-8};
+  --r-pill: #{$r-pill};
+
+  --control-h-sm: #{$control-h-sm};
+  --control-h:    #{$control-h};
+  --control-h-lg: #{$control-h-lg};
+  --control-h-xl: #{$control-h-xl};
+
+  --ease-out:    #{$ease-out};
+  --ease-in-out: #{$ease-in-out};
+  --ease-spring: #{$ease-spring};
+  --dur-1: #{$dur-1};
+  --dur-2: #{$dur-2};
+  --dur-3: #{$dur-3};
+  --dur-4: #{$dur-4};
+}
+
+:root[data-theme="dark"] {
+  @include gf-dark-vars;
+}
+
+// ============================================================
+// Base reset
+// ============================================================
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: var(--lh-base);
+  letter-spacing: var(--tracking-base);
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "ss01", "cv11";
+  transition:
+    background-color var(--dur-3) var(--ease-out),
+    color var(--dur-3) var(--ease-out);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: none;
+}
+
+// ============================================================
+// Utility classes
+// ============================================================
+
+.mono {
+  font-family: var(--font-mono);
+  letter-spacing: var(--tracking-mono);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}

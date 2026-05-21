@@ -1,0 +1,29 @@
+<div class="panel">
+  <p class="panel__message">{{ message }}</p>
+  <div class="panel__actions">
+    <button
+      class="panel__btn panel__btn--primary"
+      [class.panel__btn--selected]="selected() === 'scheduleMeeting'"
+      [class.panel__btn--dismissed]="selected() !== null && selected() !== 'scheduleMeeting'"
+      [disabled]="selected() !== null"
+      (click)="select('scheduleMeeting')"
+    >
+      Schedule a free introductory meeting
+    </button>
+    <button
+      class="panel__btn panel__btn--ghost"
+      [class.panel__btn--selected]="selected() === 'clearSettings'"
+      [class.panel__btn--dismissed]="selected() !== null && selected() !== 'clearSettings'"
+      [disabled]="selected() !== null"
+      (click)="select('clearSettings')"
+    >
+      Clear settings
+    </button>
+  </div>
+  @if (selected()) {
+    <p class="panel__feedback">
+      @if (selected() === 'scheduleMeeting') { Booking your meeting… }
+      @if (selected() === 'clearSettings') { Clearing settings… }
+    </p>
+  }
+</div>

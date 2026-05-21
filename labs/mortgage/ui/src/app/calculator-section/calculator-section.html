@@ -1,0 +1,49 @@
+<gf-card class="result-card" [class.result-card--visible]="result() !== null">
+  <span class="eyebrow">Maximum mortgage</span>
+  <p class="result-card__amount tabular">{{ result() ?? '—' }}</p>
+</gf-card>
+
+<gf-calculator (resultChange)="result.set($event)" />
+
+<gf-accordion title="How accurate is this calculator?" meta="Indicative only">
+  <svg slot="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"/>
+    <path d="M12 16v-4M12 8h.01"/>
+  </svg>
+  This calculator gives you a quick indication based on standard income multiples used by Dutch lenders. The actual amount you can borrow depends on your full financial picture — including debts, student loans, alimony, and the specific lender's policy. A formal mortgage offer always requires an official application and credit assessment.
+</gf-accordion>
+
+<gf-accordion title="Annuity vs. linear: what's the difference?" meta="Two repayment types">
+  <svg slot="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M3 6l9 6 9-6M3 18l9-6 9 6"/>
+  </svg>
+  With an <strong>annuity mortgage</strong> your monthly payment stays the same throughout the term. In the early years most of that payment is interest; over time more goes toward repaying the principal. With a <strong>linear mortgage</strong> you repay a fixed amount of principal each month, so the interest portion — and therefore your total payment — decreases every month. Linear costs less total interest, but the first years are more expensive. Annuity is more predictable and easier on cash flow.
+</gf-accordion>
+
+<gf-accordion title="How much own equity do I need?" meta="Typically 10–20%">
+  <svg slot="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/>
+    <path d="M9 21V12h6v9"/>
+  </svg>
+  In the Netherlands you can borrow up to 100% of the property value (LTV 100%). However, you still need to cover <strong>buyer's costs</strong> (kosten koper) out of pocket — typically 4–6% of the purchase price. These include transfer tax (2%), notary fees, and mortgage advisory costs. First-time buyers under 35 purchasing a home under €510,000 are exempt from transfer tax (overdrachtsbelasting).
+</gf-accordion>
+
+<gf-accordion title="What is NHG and do I qualify?" meta="Up to €435,000">
+  <svg slot="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+  </svg>
+  NHG (Nationale Hypotheek Garantie) is a government-backed guarantee that protects lenders if you can't keep up with payments due to circumstances beyond your control — such as job loss, divorce, or disability. In return, lenders offer a lower interest rate (typically 0.5–0.7% discount). NHG applies to mortgages up to €435,000 (2025 limit). You pay a one-off premium of 0.6% of the mortgage amount.
+</gf-accordion>
+
+<gf-accordion title="What documents do I need to apply?" meta="~10 documents">
+  <svg slot="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+    <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>
+  </svg>
+  You will typically need: a valid ID, recent payslips (last 3 months), employer statement (werkgeversverklaring), last year's annual income statement (jaaropgave), bank statements (last 3 months), and a signed purchase agreement (koopakte). If self-employed, you'll need the last 3 years of annual accounts and a recent income statement from your accountant. Our advisor will walk you through the full checklist at your introductory meeting.
+</gf-accordion>

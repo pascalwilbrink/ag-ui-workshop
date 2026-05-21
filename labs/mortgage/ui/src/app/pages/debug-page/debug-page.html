@@ -1,0 +1,27 @@
+<gf-tab-group>
+
+  <gf-tab label="Event Log">
+    <gf-event-log (close)="closeEventLog()" />
+  </gf-tab>
+
+  <gf-tab label="Messages">
+    <div class="msg-panel">
+      @if (messages().length === 0) {
+        <p class="panel-empty">No messages yet. Send a message to start.</p>
+      }
+      @for (msg of messages(); track $index) {
+        <div class="msg msg--{{ msg.role }}">
+          <span class="msg__role">{{ msg.role }}</span>
+          <pre class="msg__content">{{ msg | json }}</pre>
+        </div>
+      }
+    </div>
+  </gf-tab>
+
+  <gf-tab label="State">
+    <div class="state-panel">
+      <pre class="state-pre">{{ agUiAgent.appState() | json }}</pre>
+    </div>
+  </gf-tab>
+
+</gf-tab-group>

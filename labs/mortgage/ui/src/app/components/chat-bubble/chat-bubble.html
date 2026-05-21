@@ -1,0 +1,4 @@
+<div class="bubble" [class.bubble--user]="role === 'user'" [class.bubble--assistant]="role === 'assistant'">
+  <p class="bubble__text">{{ text }}</p>
+  <time class="bubble__time mono">{{ timestamp | date: 'HH:mm' }}</time>
+</div>

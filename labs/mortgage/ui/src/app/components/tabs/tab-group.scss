@@ -1,0 +1,59 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+// ── Tab bar ──────────────────────────────────────────────────────────────────
+
+.tab-bar {
+  display: flex;
+  gap: var(--sp-1);
+  padding: var(--sp-1);
+  background: var(--bg-elev-1);
+  border: 1px solid var(--line);
+  border-radius: var(--r-5);
+  flex-shrink: 0;
+  width: fit-content;
+}
+
+.tab-btn {
+  height: 32px;
+  padding: 0 var(--sp-4);
+  border-radius: var(--r-4);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--ink-muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background var(--dur-1) var(--ease-out),
+    color var(--dur-1) var(--ease-out),
+    box-shadow var(--dur-1) var(--ease-out);
+
+  &:hover:not(.tab-btn--active) {
+    background: var(--bg-elev-2);
+    color: var(--ink);
+  }
+
+  &--active {
+    background: var(--bg);
+    color: var(--ink);
+    font-weight: var(--fw-semi);
+    box-shadow: var(--sh-1);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--sh-focus);
+  }
+}
+
+// ── Panel ────────────────────────────────────────────────────────────────────
+
+.tab-panel {
+  flex: 1;
+  min-height: 0;
+}

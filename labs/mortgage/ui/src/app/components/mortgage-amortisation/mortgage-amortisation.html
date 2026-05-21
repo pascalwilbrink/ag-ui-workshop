@@ -1,0 +1,22 @@
+<div class="amortisation">
+  <div class="amortisation__header">
+    <p class="eyebrow">Mortgage Balance</p>
+    <p class="amortisation__subtitle">
+      {{ termYears }} years &nbsp;·&nbsp; {{ mortgageType | titlecase }}
+      &nbsp;·&nbsp; {{ (interestRate * 100).toFixed(1) }}% interest
+    </p>
+  </div>
+  <div class="amortisation__chart">
+    <canvas baseChart [data]="chartData" [options]="chartOptions" [plugins]="chartPlugins" type="line"></canvas>
+  </div>
+  <div class="amortisation__legend">
+    <div class="amortisation__legend-item">
+      <span class="amortisation__legend-line" [style.background]="accentColor"></span>
+      Remaining principal
+    </div>
+    <div class="amortisation__legend-item">
+      <span class="amortisation__legend-line amortisation__legend-line--dashed" [style.border-color]="alertColor"></span>
+      Cumulative interest paid
+    </div>
+  </div>
+</div>

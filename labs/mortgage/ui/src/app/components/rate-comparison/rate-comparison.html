@@ -1,0 +1,49 @@
+<div class="rates">
+  <div class="rates__header">
+    <p class="eyebrow">Market Rates</p>
+    <p class="rates__subtitle">Current mortgage rates &nbsp;·&nbsp; reference payment on € 350,000</p>
+  </div>
+
+  <table class="rates__table">
+    <thead>
+      <tr>
+        <th class="rates__th rates__th--term">Term</th>
+        <th class="rates__th">Annuity</th>
+        <th class="rates__th">Linear</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows(); track row.term) {
+        <tr class="rates__row">
+          <td class="rates__td rates__td--term">{{ row.term }} yr</td>
+
+          <td class="rates__td" [class.rates__td--current]="isCurrent(row.term, 'annuity')">
+            @if (row.annuityRate !== null) {
+              <span class="rates__rate" [class.rates__rate--current]="isCurrent(row.term, 'annuity')">
+                {{ row.annuityRate.toFixed(2) }}%
+              </span>
+              <span class="rates__ref">€ {{ monthlyPayment(row.annuityRate, row.term) }}/mo</span>
+              @if (isCurrent(row.term, 'annuity')) {
+                <span class="rates__badge">Your rate</span>
+              }
+            }
+          </td>
+
+          <td class="rates__td" [class.rates__td--current]="isCurrent(row.term, 'linear')">
+            @if (row.linearRate !== null) {
+              <span class="rates__rate" [class.rates__rate--current]="isCurrent(row.term, 'linear')">
+                {{ row.linearRate.toFixed(2) }}%
+              </span>
+              <span class="rates__ref">€ {{ monthlyPayment(row.linearRate, row.term) }}/mo</span>
+              @if (isCurrent(row.term, 'linear')) {
+                <span class="rates__badge">Your rate</span>
+              }
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <p class="rates__footnote">Rates are indicative. Reference monthly payment calculated on a € 350,000 annuity mortgage.</p>
+</div>

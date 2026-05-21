@@ -1,0 +1,45 @@
+<div class="el">
+  <div class="el__header">
+    <h2 class="el__title">AG-UI Event Log</h2>
+    <div class="el__actions">
+      <span class="el__count">{{ eventLogService.events().length }} events</span>
+      <button class="el__clear" (click)="eventLogService.clear()" title="Clear log">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+             stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>
+        </svg>
+        Clear
+      </button>
+      <button class="el__close" (click)="close.emit()" aria-label="Close event log">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+             stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="el__body">
+    @if (eventLogService.events().length === 0) {
+      <p class="el__empty">No events yet. Send a message to start the stream.</p>
+    }
+    @for (entry of eventLogService.events(); track trackById($index, entry)) {
+      <div class="el__entry" [class.el__entry--expanded]="entry.expanded"
+           (click)="eventLogService.toggle(entry.id)">
+        <div class="el__entry-head">
+          <span class="el__badge el__badge--{{ entry.event.type | lowercase | slice:0:4 }}">
+            {{ entry.event.type }}
+          </span>
+          <span class="el__ts">{{ entry.timestamp | date:'HH:mm:ss.SSS' }}</span>
+          <svg class="el__chev" viewBox="0 0 24 24" width="12" height="12" fill="none"
+               stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m6 9 6 6 6-6"/>
+          </svg>
+        </div>
+        @if (entry.expanded) {
+          <pre class="el__payload">{{ entry.event | json }}</pre>
+        }
+      </div>
+    }
+  </div>
+</div>

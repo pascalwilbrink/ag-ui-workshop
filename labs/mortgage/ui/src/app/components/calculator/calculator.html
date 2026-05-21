@@ -1,0 +1,63 @@
+<gf-card [padding]="false">
+  <div slot="header" class="calc__header">
+    <span class="eyebrow">Mortgage Calculator</span>
+    <h2 class="calc__title">How much can you borrow?</h2>
+  </div>
+
+  <div class="calc__body">
+
+    <!-- Buying together -->
+    <div class="calc__field">
+      <span class="calc__label">Buying together</span>
+      <gf-switch label="Buying together" [ngModel]="buyingTogether()" (ngModelChange)="buyingTogether.set($event)" />
+    </div>
+
+    <!-- Income A -->
+    <div class="calc__field">
+      <label class="calc__label" for="income-a">
+        {{ buyingTogether() ? 'Your gross annual income' : 'Gross annual income' }}
+      </label>
+      <div class="calc__input-wrap">
+        <span class="calc__prefix">€</span>
+        <input gfInput id="income-a" type="number" placeholder="0" min="0" [ngModel]="incomeA()"
+          (ngModelChange)="incomeA.set($event ? +$event : null)" />
+      </div>
+    </div>
+
+    <!-- Income B -->
+    @if (buyingTogether()) {
+    <div class="calc__field">
+      <label class="calc__label" for="income-b">Partner's gross annual income</label>
+      <div class="calc__input-wrap">
+        <span class="calc__prefix">€</span>
+        <input gfInput id="income-b" type="number" placeholder="0" min="0" [ngModel]="incomeB()"
+          (ngModelChange)="incomeB.set($event ? +$event : null)" />
+      </div>
+    </div>
+    }
+
+    <!-- Term -->
+    <div class="calc__field">
+      <span class="calc__label">Loan term</span>
+      <div class="calc__segments" role="group" aria-label="Loan term">
+        @for (t of termOptions; track t) {
+        <button class="calc__seg" [class.calc__seg--active]="termYears() === t" (click)="termYears.set(t)">{{ t }}
+          yr</button>
+        }
+      </div>
+    </div>
+
+    <!-- Mortgage type -->
+    <div class="calc__field">
+      <span class="calc__label">Mortgage type</span>
+      <div class="calc__segments" role="group" aria-label="Mortgage type">
+        @for (opt of typeOptions; track opt.value) {
+        <button class="calc__seg" [class.calc__seg--active]="mortgageType() === opt.value"
+          (click)="mortgageType.set(opt.value)">{{ opt.label }}</button>
+        }
+      </div>
+    </div>
+
+  </div>
+
+</gf-card>

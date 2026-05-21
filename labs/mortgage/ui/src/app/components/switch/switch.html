@@ -1,0 +1,19 @@
+<label class="gf-switch" [class.gf-switch--disabled]="disabled" [for]="id">
+  <button
+    [id]="id"
+    type="button"
+    role="switch"
+    class="gf-switch__track"
+    [class.gf-switch__track--on]="checked"
+    [attr.aria-checked]="checked"
+    [attr.aria-label]="label || null"
+    [disabled]="disabled || null"
+    (click)="toggle()"
+  >
+    <span class="gf-switch__knob"></span>
+  </button>
+
+  @if (label) {
+    <span class="gf-switch__label">{{ label }}</span>
+  }
+</label>

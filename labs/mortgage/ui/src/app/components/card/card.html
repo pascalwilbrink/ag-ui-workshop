@@ -1,0 +1,5 @@
+<div class="gf-card" [class]="'gf-card--sh-' + elevation" [class.gf-card--padded]="padding">
+  <ng-content select="[slot=header]" />
+  <ng-content />
+  <ng-content select="[slot=footer]" />
+</div>

@@ -1,0 +1,43 @@
+<div class="installment">
+  <div class="installment__header">
+    <p class="eyebrow">Monthly Installment</p>
+    <p class="installment__subtitle">
+      {{ mortgageType | titlecase }} &nbsp;·&nbsp; {{ termYears }} years
+      &nbsp;·&nbsp; {{ (interestRate * 100).toFixed(1) }}% interest
+    </p>
+  </div>
+
+  <div class="installment__stats">
+    <div class="installment__stat">
+      <span class="installment__stat-label">Month 1</span>
+      <span class="installment__stat-value tabular">€ {{ firstMonthPayment.toLocaleString('nl-NL') }}</span>
+    </div>
+    @if (mortgageType === 'linear') {
+      <div class="installment__stat">
+        <span class="installment__stat-label">Final month</span>
+        <span class="installment__stat-value tabular">€ {{ lastMonthPayment.toLocaleString('nl-NL') }}</span>
+      </div>
+    }
+    <div class="installment__stat">
+      <span class="installment__stat-label">Total interest</span>
+      <span class="installment__stat-value installment__stat-value--alert tabular">
+        € {{ totalInterest.toLocaleString('nl-NL') }}
+      </span>
+    </div>
+  </div>
+
+  <div class="installment__chart">
+    <canvas baseChart [data]="chartData" [options]="chartOptions" type="bar"></canvas>
+  </div>
+
+  <div class="installment__legend">
+    <div class="installment__legend-item">
+      <span class="installment__legend-swatch" [style.background]="accentColor"></span>
+      Principal
+    </div>
+    <div class="installment__legend-item">
+      <span class="installment__legend-swatch" [style.background]="alertColor"></span>
+      Interest
+    </div>
+  </div>
+</div>

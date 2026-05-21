@@ -1,0 +1,13 @@
+:host {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr;
+  flex: 1;
+  min-height: 0;
+
+  app-calculator-section,
+  app-chat-viewer {
+    height: 100%;
+    min-height: 0;
+  }
+}

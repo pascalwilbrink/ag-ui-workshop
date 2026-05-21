@@ -1,0 +1,17 @@
+<div class="tab-bar" role="tablist">
+  @for (tab of tabs(); track $index) {
+    <button
+      class="tab-btn"
+      role="tab"
+      [class.tab-btn--active]="activeIndex() === $index"
+      [attr.aria-selected]="activeIndex() === $index"
+      (click)="activeIndex.set($index)"
+    >
+      {{ tab.label() }}
+    </button>
+  }
+</div>
+
+<div class="tab-panel" role="tabpanel">
+  <ng-container *ngTemplateOutlet="tabs()[activeIndex()]?.templateRef() ?? null" />
+</div>

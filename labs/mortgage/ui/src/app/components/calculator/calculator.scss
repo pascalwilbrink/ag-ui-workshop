@@ -1,0 +1,125 @@
+:host {
+  display: block;
+}
+
+// ---------- Header ----------
+
+.calc__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.calc__title {
+  margin: 0;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semi);
+  letter-spacing: var(--tracking-snug);
+  color: var(--ink);
+  line-height: var(--lh-snug);
+}
+
+// ---------- Body ----------
+
+.calc__body {
+  padding: var(--sp-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+
+// ---------- Fields ----------
+
+.calc__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.calc__label {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--ink-3);
+}
+
+// ---------- Input with prefix ----------
+
+.calc__input-wrap {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: var(--r-3);
+  overflow: hidden;
+  background: var(--bg);
+  transition: border-color var(--dur-2) var(--ease-out),
+              box-shadow var(--dur-2) var(--ease-out);
+
+  &:focus-within {
+    border-color: var(--accent);
+    box-shadow: var(--sh-focus);
+  }
+
+  input[gfInput] {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    flex: 1;
+
+    &:focus {
+      box-shadow: none;
+    }
+  }
+}
+
+.calc__prefix {
+  padding: 0 var(--sp-3);
+  font-size: var(--fs-sm);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  border-right: 1px solid var(--line);
+  height: var(--control-h-lg);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  background: var(--bg-elev-1);
+}
+
+// ---------- Segments ----------
+
+.calc__segments {
+  display: flex;
+  gap: var(--sp-1);
+}
+
+.calc__seg {
+  flex: 1;
+  height: var(--control-h);
+  border: 1px solid var(--line);
+  border-radius: var(--r-3);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--ink-3);
+  background: var(--bg);
+  cursor: pointer;
+  transition: background var(--dur-1) var(--ease-out),
+              color var(--dur-1) var(--ease-out),
+              border-color var(--dur-1) var(--ease-out);
+
+  &:hover:not(.calc__seg--active) {
+    background: var(--bg-elev-2);
+    color: var(--ink);
+  }
+
+  &--active {
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    border-color: color-mix(in oklch, var(--accent), transparent 60%);
+    font-weight: var(--fw-semi);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--sh-focus);
+  }
+}
+

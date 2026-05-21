@@ -1,0 +1,30 @@
+<section class="chat-viewer">
+  <header class="chat-header">
+    <span class="eyebrow">Mortgage Advisor</span>
+    <span class="status-dot" aria-hidden="true"></span>
+  </header>
+
+  <gf-chat-window [messages]="messages()" [isLoading]="isLoading()" />
+
+  <footer class="chat-input-bar">
+    <textarea
+      class="chat-input"
+      rows="1"
+      placeholder="Ask a question…"
+      [ngModel]="draft()"
+      (ngModelChange)="draft.set($event)"
+      (keydown)="onKeydown($event)"
+      aria-label="Message input"
+    ></textarea>
+    <button
+      class="send-btn"
+      [disabled]="!hasInput()"
+      (click)="send()"
+      aria-label="Send message"
+    >
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M14 8L2 2l3 6-3 6 12-6z" fill="currentColor"/>
+      </svg>
+    </button>
+  </footer>
+</section>

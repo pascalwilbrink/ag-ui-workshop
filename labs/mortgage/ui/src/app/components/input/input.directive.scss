@@ -1,0 +1,68 @@
+.gf-input {
+  display: block;
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--r-3);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: var(--lh-base);
+  transition:
+    border-color var(--dur-2) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-out);
+  appearance: none;
+
+  &::placeholder {
+    color: var(--ink-muted);
+  }
+
+  &:hover:not(:disabled) {
+    border-color: var(--line-strong);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: var(--sh-focus);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    background: var(--bg-elev-2);
+  }
+
+  &:read-only {
+    background: var(--bg-elev-1);
+    color: var(--ink-3);
+  }
+
+  // ---------- Sizes ----------
+
+  &--sm {
+    height: var(--control-h-sm);
+    padding: 0 var(--sp-3);
+    font-size: var(--fs-xs);
+  }
+
+  &--md {
+    height: var(--control-h);
+    padding: 0 var(--sp-4);
+    font-size: var(--fs-sm);
+  }
+
+  &--lg {
+    height: var(--control-h-lg);
+    padding: 0 var(--sp-4);
+    font-size: var(--fs-base);
+  }
+
+}
+
+// textarea overrides
+textarea.gf-input {
+  height: auto;
+  padding-top: var(--sp-3);
+  padding-bottom: var(--sp-3);
+  resize: vertical;
+}

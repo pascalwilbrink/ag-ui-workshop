@@ -1,0 +1,103 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding: var(--sp-6);
+  background: var(--bg);
+}
+
+gf-tab-group {
+  flex: 1;
+  min-height: 0;
+}
+
+// ── Shared panel base ─────────────────────────────────────────────────────────
+
+.msg-panel,
+.state-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+  padding: var(--sp-4);
+  gap: var(--sp-3);
+}
+
+.panel-empty {
+  font-size: var(--fs-xs);
+  color: var(--ink-muted);
+  text-align: center;
+  margin-top: var(--sp-8);
+}
+
+// ── Messages ──────────────────────────────────────────────────────────────────
+
+.msg {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.msg__role {
+  font-size: 10px;
+  font-family: var(--font-mono);
+  font-weight: var(--fw-semi);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px 6px;
+  border-radius: var(--r-pill);
+  width: fit-content;
+  background: var(--bg-elev-2);
+  color: var(--ink-muted);
+
+  .msg--user & {
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    color: var(--accent);
+  }
+
+  .msg--assistant & {
+    background: color-mix(in srgb, oklch(65% 0.18 145) 12%, transparent);
+    color: oklch(65% 0.18 145);
+  }
+
+  .msg--tool & {
+    background: color-mix(in srgb, var(--gf-alert) 12%, transparent);
+    color: var(--gf-alert);
+  }
+
+  .msg--system & {
+    background: color-mix(in srgb, oklch(65% 0.18 270) 12%, transparent);
+    color: oklch(65% 0.18 270);
+  }
+}
+
+.msg__content {
+  font-size: var(--fs-xs);
+  font-family: var(--font-mono);
+  line-height: var(--lh-loose);
+  color: var(--ink-3, var(--ink-muted));
+  background: var(--bg-elev-1);
+  border: 1px solid var(--line);
+  border-radius: var(--r-3);
+  padding: var(--sp-3);
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+// ── State ─────────────────────────────────────────────────────────────────────
+
+.state-pre {
+  font-size: var(--fs-xs);
+  font-family: var(--font-mono);
+  line-height: var(--lh-loose);
+  color: var(--ink-3, var(--ink-muted));
+  background: var(--bg-elev-1);
+  border: 1px solid var(--line);
+  border-radius: var(--r-3);
+  padding: var(--sp-4);
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}

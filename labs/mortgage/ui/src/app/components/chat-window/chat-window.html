@@ -1,0 +1,16 @@
+<div class="chat-window" #scroll role="log" aria-live="polite" aria-label="Conversation">
+  @for (msg of messages; track msg.timestamp) {
+  @if (msg.kind === 'text') {
+  <gf-chat-bubble [role]="msg.role" [text]="msg.text" [timestamp]="msg.timestamp" />
+  } @else if (msg.kind === 'ui') {
+  <div class="chat-bubble-ui" [attr.data-role]="msg.role">
+    <ng-container *ngComponentOutlet="msg.component; inputs: msg.args" />
+  </div>
+  }
+  }
+  @if (isLoading) {
+  <div class="typing-indicator" aria-label="Advisor is typing">
+    <span></span><span></span><span></span>
+  </div>
+  }
+</div>

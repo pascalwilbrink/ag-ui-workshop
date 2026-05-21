@@ -1,0 +1,30 @@
+<div class="offer">
+  <div class="offer__header">
+    <span class="eyebrow">Mortgage Offer</span>
+    <p class="offer__amount tabular">{{ maxMortgage() | currency:'EUR':'symbol':'1.0-0':'nl' }}</p>
+    <span class="offer__amount-label">Maximum amount</span>
+  </div>
+
+  <div class="offer__body">
+    <div class="offer__row">
+      <span class="offer__row-label">Est. monthly payment</span>
+      <span class="offer__row-value offer__row-value--accent tabular">{{ monthlyPayment() | currency:'EUR':'symbol':'1.0-0':'nl' }}</span>
+    </div>
+    <div class="offer__row">
+      <span class="offer__row-label">Term</span>
+      <span class="offer__row-value tabular">{{ termYears }} years</span>
+    </div>
+    <div class="offer__row">
+      <span class="offer__row-label">Type</span>
+      <span class="offer__row-value">{{ mortgageType | titlecase }}</span>
+    </div>
+    <div class="offer__row">
+      <span class="offer__row-label">Interest rate</span>
+      <span class="offer__row-value tabular">{{ (interestRate * 100).toFixed(2) }}%</span>
+    </div>
+    <div class="offer__row">
+      <span class="offer__row-label">Buying together</span>
+      <span class="offer__row-value">{{ buyingTogether ? 'Yes' : 'No' }}</span>
+    </div>
+  </div>
+</div>
