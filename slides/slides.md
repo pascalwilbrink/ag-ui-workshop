@@ -3,6 +3,8 @@ theme: default
 title: Building Intelligent UIs with AG-UI
 transition: slide-left
 colorSchema: dark
+layout: image
+image: https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1920&q=80
 ---
 
 # Building Intelligent UIs with AG-UI
@@ -11,8 +13,13 @@ colorSchema: dark
 
 <div class="taupe-blob" />
 
+<!--
+Welcome everyone. Today we're going to explore how to build intelligent, responsive UIs that connect directly to AI agents in real time. By the end of this workshop you'll have a working app that streams agent output, shows tool calls, and supports human-in-the-loop interactions. Let's get started.
+-->
+
 ---
-layout: default
+layout: image
+image: https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1920&q=80
 ---
 
 # Agenda
@@ -36,12 +43,18 @@ layout: default
 </div>
 </div>
 
+<!--
+We'll move through four blocks. First we build a shared mental model of AI and LLMs — even experienced engineers benefit from aligning on vocabulary. Then we cover the ecosystem: tools and the MCP standard. Next we dive into AG-UI, the protocol that connects agents to UIs. And finally we spend the majority of the time building.
+
+Feel free to ask questions at any point. We'll also have dedicated Q&A during the hands-on exercises.
+-->
+
 ---
 layout: image
 image: /ai_concept.png
 ---
 
-# What is AI?
+# Types of AI
 
 Software that **learns from data** instead of being explicitly programmed.
 
@@ -64,8 +77,17 @@ Software that **learns from data** instead of being explicitly programmed.
 </div>
 </div>
 
+<!--
+Traditional software is a set of explicit rules — if this, then that. AI flips that: you show it examples and it figures out the rules itself.
+
+Machine Learning is the broad field. Deep Learning is a subset that uses layered neural networks — this is what made the current wave possible. Generative AI produces new content: text, images, code. Agentic AI goes one step further — it doesn't just generate, it acts: browsing the web, calling APIs, writing files.
+
+Today we're firmly in the Agentic AI space.
+-->
+
 ---
-layout: default
+layout: image
+image: https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1920&q=80
 ---
 
 # What are LLMs?
@@ -87,8 +109,17 @@ A neural network trained to **predict the next token** — one word-piece at a t
 </div>
 </div>
 
+<!--
+An LLM is fundamentally a next-token predictor. It was trained on an enormous corpus of text and learned the statistical patterns of language. At inference time, you give it a prompt and it predicts, one token at a time, what should come next.
+
+The key insight for developers: it's stateless. Every API call is independent — the model has no memory of previous calls unless you include that history in the prompt yourself. This is why conversation history management matters.
+
+The models listed here are the ones you'll encounter most in the ecosystem. Claude is our primary model in this workshop.
+-->
+
 ---
-layout: default
+layout: image
+image: https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1920&q=80
 ---
 
 # How Do You Access an LLM?
@@ -116,8 +147,15 @@ layout: default
   We work at the <strong>SDK level</strong> — giving us full control over what the model does and how the UI responds.
 </div>
 
+<!--
+There are three entry points. Consumer apps like claude.ai are great for personal use but give you no programmatic control. CLIs like Claude Code are a developer productivity tool. The SDK is where you build products — it gives you full control over prompts, context, tool definitions, and streaming.
+
+In this workshop we use the SDK directly, so we can wire up AG-UI events to our frontend in exactly the way we choose. Nothing is hidden behind a chat widget.
+-->
+
 ---
-layout: default
+layout: image
+image: https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=80
 ---
 
 # How LLMs Work
@@ -153,8 +191,17 @@ layout: default
 </div>
 </div>
 
+<!--
+You don't need to understand transformers deeply to use LLMs effectively, but knowing the basics helps you reason about behaviour.
+
+Text is split into tokens — roughly word pieces. Each token becomes a vector in high-dimensional space. Self-attention lets every token "look at" every other token in the context, building up a rich representation. The final layer produces a probability distribution over the vocabulary, and we sample from it.
+
+The context window is how much text the model can consider at once. Claude's 200k-token window is about 150,000 words — roughly a full novel. This is what enables long document analysis and extended conversations.
+-->
+
 ---
-layout: default
+layout: image
+image: https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=80
 ---
 
 # What LLMs Are Good At
@@ -186,8 +233,15 @@ layout: default
 </div>
 </div>
 
+<!--
+LLMs shine wherever the task is fundamentally about understanding or generating language. Summarisation, translation, classification — all strong. Code generation is particularly powerful because code has well-defined structure, and models were trained on enormous amounts of it.
+
+Tool use is the capability we'll exploit most today. Modern LLMs are trained to recognise when a user request requires external information or an action, and to emit a structured tool call instead of guessing. This is the foundation of agentic behaviour.
+-->
+
 ---
-layout: default
+layout: image
+image: https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1920&q=80
 ---
 
 # Where LLMs Struggle
@@ -216,8 +270,21 @@ layout: default
   Give the model <strong>tools</strong>
 </div>
 
+<!--
+These are important limitations to know before you ship anything to production.
+
+Hallucination is the most dangerous: the model will produce confident-sounding text that is simply wrong. It optimises for what sounds plausible given the training data, not for factual accuracy.
+
+Knowledge cutoff means the model knows nothing about events after its training date — you need to inject current data via tools or context.
+
+No memory means you're responsible for maintaining conversation state and passing it back on every call.
+
+The solution to all of these is the same: give the model tools. Let it look things up instead of guessing. That's exactly what we're building today.
+-->
+
 ---
-layout: default
+layout: image
+image: https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=80
 ---
 
 # From LLMs to Applications
@@ -241,8 +308,21 @@ layout: default
 </div>
 </div>
 
+<!--
+These are the four building blocks of every LLM-powered application.
+
+Context: you shape what the model knows by crafting the prompt — system instructions, user data, retrieved documents.
+
+Tools: you extend what the model can do by giving it functions it can call.
+
+Orchestration: most useful tasks require multiple LLM calls in a loop. The model reasons, acts, observes the result, and continues. This is the agent loop.
+
+UI: this is where AG-UI comes in. How do you show a user what's happening inside that loop in real time? That's the question we answer for the rest of this workshop.
+-->
+
 ---
-layout: default
+layout: image
+image: https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1920&q=80
 ---
 
 # What are Tools in LLMs?
@@ -274,8 +354,17 @@ Functions the model can **request to execute** mid-generation.
 </div>
 </div>
 
+<!--
+A tool is just a JSON schema — a name, a description, and a parameters definition. You send this schema to the model alongside the prompt. The model reads the description and decides when to call it.
+
+The key thing to understand: the model doesn't execute the tool. It emits a structured request — a tool call — and your code is responsible for executing it and returning the result. The model then continues generation with the result in its context.
+
+This separation is what makes tools safe and auditable. You control what actually runs.
+-->
+
 ---
-layout: default
+layout: image
+image: https://images.unsplash.com/photo-1496096265110-f83ad7f96608?auto=format&fit=crop&w=1920&q=80
 ---
 
 # Tool Calling Flow
@@ -306,6 +395,16 @@ LLM:  "It's 18°C and cloudy."
 </div>
 </div>
 
+<!--
+Walk through this with the audience step by step.
+
+The user asks a question. The LLM doesn't guess the weather — it recognises it needs current data and emits a tool call. Your application receives that call, executes get_weather, and appends the result to the conversation. The LLM now has the information it needs and generates the final response.
+
+This loop can repeat many times. A complex research task might involve ten tool calls before the model is confident it has enough information to answer. That's a standard agent run.
+
+Notice that the UI is completely absent from this diagram — that's the gap AG-UI fills. How do you surface each step of this loop to the user in real time?
+-->
+
 ---
 layout: image
 image: /mcp_concept.png
@@ -334,8 +433,19 @@ image: /mcp_concept.png
   Build a tool server once. Use it with any MCP-compatible model or framework.
 </div>
 
+<!--
+Before MCP, every AI framework invented its own way to connect tools to models. LangChain had one format, LlamaIndex had another, each model provider had their own. This was fragmented and expensive to maintain.
+
+MCP is Anthropic's answer: an open, model-agnostic protocol for exposing tools, data sources, and prompt templates over a standardised interface. Think of it as USB for AI integrations.
+
+MCP servers can expose three kinds of capabilities: Tools (functions), Resources (data — like reading a file or querying a DB), and Prompts (reusable templates that can be parameterised).
+
+Because it's open, the ecosystem is growing rapidly. There are already hundreds of community-built MCP servers.
+-->
+
 ---
-layout: default
+layout: image
+image: https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&fit=crop&w=1920&q=80
 ---
 
 # Why MCP Matters
@@ -359,6 +469,16 @@ layout: default
 </div>
 </div>
 
+<!--
+Portability: you write an MCP server once and it works with Claude, GPT-4o, Gemini — any model that supports the protocol. No vendor lock-in at the tool layer.
+
+Ecosystem: you don't have to build everything from scratch. There are production-ready MCP servers for GitHub, Slack, Postgres, browser automation, and much more. You plug them in and the model gains those capabilities immediately.
+
+Security: tool execution happens in your infrastructure. The model never has direct access to your database or APIs — it can only request an action, and your code decides whether to allow it.
+
+Composability: a single agent run can pull from multiple MCP servers simultaneously. An agent might search the web, query your database, and post a Slack message all in one task.
+-->
+
 ---
 layout: center
 ---
@@ -369,8 +489,15 @@ layout: center
   A standard plug that lets any AI model connect to any tool — without custom wiring.
 </p>
 
+<!--
+If someone asks you tomorrow what MCP is, this is your answer. A standard plug. The model on one side, your tools on the other, no custom adapter needed.
+
+Pause here for a moment. Does anyone have questions about tools or MCP before we move to AG-UI?
+-->
+
 ---
-layout: default
+layout: image
+image: https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=80
 ---
 
 # Bridge to AG-UI
@@ -392,8 +519,17 @@ layout: default
 </div>
 </div>
 
+<!--
+MCP solves the agent-to-tool connection. AG-UI solves a different, complementary problem: the agent-to-user connection.
+
+When an agent is running — calling tools, reasoning, streaming text — how does your UI know what's happening? How do you render progress without polling? How do you pause mid-run to ask the user a question?
+
+AG-UI is the protocol that answers these questions. Same philosophy as MCP: open, transport-agnostic, and designed to work with any agent framework.
+-->
+
 ---
-layout: default
+layout: image
+image: https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1920&q=80
 ---
 
 # What is AG-UI?
@@ -415,8 +551,17 @@ An open protocol that standardises how AI agents **stream events to a frontend**
 </div>
 </div>
 
+<!--
+AG-UI defines a typed event stream. Every meaningful thing an agent does — starts generating text, calls a tool, updates shared state, needs user input — is represented as a typed event. Your frontend subscribes to these events and updates the UI accordingly.
+
+Transport-agnostic means it works over HTTP/SSE, WebSockets, or any other streaming mechanism. The event types are the same regardless of how they travel.
+
+The compatible frameworks list is important: you're not locked into a specific agent framework. If you already use LangGraph or CrewAI, you can add AG-UI as the frontend interface without rewriting your agent logic.
+-->
+
 ---
-layout: default
+layout: image
+image: https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1920&q=80
 ---
 
 # AG-UI Primitives
@@ -455,14 +600,28 @@ layout: default
 
 </div>
 
+<!--
+AG-UI is built on five primitives. We'll spend the next section going deep on each one.
+
+At a high level: the Agent is your entry point — you instantiate it with an endpoint and it manages the connection. Events are the signals it emits as it runs. State is shared data that the agent can push to the frontend. Messages form the conversation history. Middleware lets you tap into and transform the event stream.
+
+Together, these five primitives give you everything you need to build a production-grade agent UI. Let's look at each one.
+-->
+
 ---
-layout: section
+layout: image
+image: https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1920&q=80
 ---
 
 # 01 · Agent
 
+<!--
+First primitive: the Agent. This is where every run starts.
+-->
+
 ---
-layout: default
+layout: image
+image: https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1920&q=80
 ---
 
 # Agent
@@ -498,14 +657,30 @@ agent.abortRun()
 </div>
 </div>
 
+<!--
+The HttpAgent is your client-side representation of an agent backend. You give it the URL of your agent endpoint and any auth headers. That's it for setup.
+
+runAgent starts a run. Under the hood it opens an SSE connection to your backend, which streams back AG-UI events as the agent works. The promise resolves when the run completes, and result.newMessages gives you the full conversation output.
+
+abortRun is important for UX — users should always be able to cancel a long-running agent. One call, and the stream closes.
+
+Note the runId: you control this identifier. It lets you reconnect to an interrupted run or correlate logs.
+-->
+
 ---
-layout: section
+layout: image
+image: https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1920&q=80
 ---
 
 # 02 · Event
 
+<!--
+Second primitive: Events. This is the core of what makes AG-UI useful.
+-->
+
 ---
-layout: default
+layout: image
+image: https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1920&q=80
 ---
 
 # Event
@@ -544,14 +719,32 @@ agent.subscribe({
 </div>
 </div>
 
+<!--
+The event subscription model is the heart of AG-UI. Instead of waiting for the agent to finish and then rendering everything, you handle each event as it arrives and update the UI incrementally.
+
+TEXT_MESSAGE_CONTENT arrives token by token — each event has a delta field containing the next chunk of text. Append these deltas and you get streaming text.
+
+TOOL_CALL_START fires the moment the agent decides to call a tool — before the tool has even executed. This lets you show a spinner immediately, making the UI feel responsive.
+
+RUN_FINISHED tells you the agent is done. At this point you can hide loading states and show final results.
+
+The typed EventType enum means TypeScript will catch any typos at compile time.
+-->
+
 ---
-layout: section
+layout: image
+image: https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1920&q=80
 ---
 
 # 03 · State
 
+<!--
+Third primitive: State. This is how the agent drives UI behaviour beyond just text.
+-->
+
 ---
-layout: default
+layout: image
+image: https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1920&q=80
 ---
 
 # State
@@ -591,14 +784,32 @@ agent.subscribe({
 </div>
 </div>
 
+<!--
+State is how the agent communicates structured data to the frontend — not just text, but arbitrary JSON.
+
+STATE_SNAPSHOT replaces your entire local state in one shot. This typically happens at the start of a run, or after a page reload when you need to resync.
+
+STATE_DELTA uses JSON Patch — RFC 6902 — to apply incremental updates. Only the changed fields are sent, which is efficient for large state objects.
+
+The "survives page reloads" point is key for UX. The agent can store its state server-side. When the user reloads the page, you start a new run and the agent immediately sends a STATE_SNAPSHOT to restore where they were. No data loss.
+
+We'll use this in Exercise 4 — the state sync exercise.
+-->
+
 ---
-layout: section
+layout: image
+image: https://images.unsplash.com/photo-1496096265110-f83ad7f96608?auto=format&fit=crop&w=1920&q=80
 ---
 
 # 04 · Message
 
+<!--
+Fourth primitive: Messages. These are the conversation history you pass to the agent.
+-->
+
 ---
-layout: default
+layout: image
+image: https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=80
 ---
 
 # Message
@@ -641,14 +852,30 @@ const messages = [
 </div>
 </div>
 
+<!--
+Remember: LLMs are stateless. The message array is how you give the model the conversation history on every call. You're responsible for building and maintaining this array.
+
+Three roles: user messages are inputs from the human. Assistant messages are the model's previous responses. Tool messages are the results of tool calls, linked back to the specific call via toolCallId.
+
+AG-UI returns newMessages at the end of each run, which you append to your existing messages array before the next run. This is how multi-turn conversations work.
+
+The typed message classes from @ag-ui/core mean TypeScript enforces the right shape for each role.
+-->
+
 ---
-layout: section
+layout: image
+image: https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&fit=crop&w=1920&q=80
 ---
 
 # 05 · Middleware
 
+<!--
+Fifth and final primitive: Middleware. This is where you extend and customise the event pipeline.
+-->
+
 ---
-layout: default
+layout: image
+image: https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=80
 ---
 
 # Middleware
@@ -689,8 +916,19 @@ agent.use(logger, new FilterToolCallsMiddleware({
 </div>
 </div>
 
+<!--
+Middleware follows the classic pipeline pattern — each piece sits between the agent stream and your event handlers. It receives events, can do something with them, and passes them forward via next.
+
+The rxjs-based API means you have the full power of observables: filtering, buffering, transforming, merging streams. The logger here is the simplest possible example — tap logs each event without modifying it.
+
+Practical uses: log events to your analytics platform, filter out internal events before they reach the UI, enrich events with additional context, or implement retry logic for failed tool calls.
+
+Middleware chains are composable — agent.use() accepts multiple middlewares that execute in order.
+-->
+
 ---
-layout: default
+layout: image
+image: https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1920&q=80
 ---
 
 # What Can You Build with AG-UI?
@@ -714,8 +952,17 @@ layout: default
 </div>
 </div>
 
+<!--
+These four patterns cover the vast majority of what you'll build with AG-UI. And conveniently, they map directly to our four exercises.
+
+Streaming chat is the baseline — every agent UI needs this. Tool visibility turns the black box into a glass box, building user trust. Generative UI lets the agent actively control the layout, going beyond simple chat. Human-in-the-loop is the pattern that makes agents safe to deploy in production — the user stays in control at critical decision points.
+
+We'll implement each of these in the exercises. Let's look at each pattern in a bit more detail first.
+-->
+
 ---
-layout: default
+layout: image
+image: https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1920&q=80
 ---
 
 # Streaming Chat
@@ -758,8 +1005,21 @@ await agent.runAgent({ runId: crypto.randomUUID() })
 </div>
 </div>
 
+<!--
+Streaming chat is three events: start, content, end.
+
+TEXT_MESSAGE_START tells you a new message is beginning — reset your buffer. TEXT_MESSAGE_CONTENT gives you the next delta — append it. TEXT_MESSAGE_END signals completion.
+
+The pattern is simple but the UX impact is significant. Users see text appear token by token, just like in Claude or ChatGPT. Perceived latency drops dramatically because the user sees progress immediately, even if the full response takes ten seconds.
+
+Note crypto.randomUUID() for the runId — you want a unique ID per run so you can distinguish sessions in your backend logs.
+
+Exercise 1 is all about this pattern. You'll have streaming chat working within 15 minutes.
+-->
+
 ---
-layout: default
+layout: image
+image: https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1920&q=80
 ---
 
 # Tool Visibility
@@ -799,8 +1059,19 @@ agent.subscribe({
 </div>
 </div>
 
+<!--
+Tool visibility is one of the most impactful UX improvements you can make to an agent UI. Without it, users stare at a spinner and have no idea what's happening. With it, they can see "searching the web… querying the database… formatting results…" in real time.
+
+TOOL_CALL_ARGS events stream the arguments as the model generates them — you can show partial arguments before the tool even executes. This is especially useful for long-running tools where the user wants reassurance that the agent is on the right track.
+
+Each tool call has a unique toolCallId, so you can track multiple parallel tool calls independently.
+
+Exercise 2 covers this pattern.
+-->
+
 ---
-layout: default
+layout: image
+image: https://images.unsplash.com/photo-1496096265110-f83ad7f96608?auto=format&fit=crop&w=1920&q=80
 ---
 
 # Generative UI
@@ -845,8 +1116,19 @@ agent.subscribe({
 </div>
 </div>
 
+<!--
+Generative UI is a step beyond chat. Instead of the agent just writing text, it writes to a shared state object that your frontend uses to decide what to render.
+
+Imagine a mortgage advisor agent. Depending on the conversation, it might set uiState.view to 'amortisation-table', 'affordability-chart', or 'document-checklist' — and your frontend switches components automatically. The agent controls the experience, the frontend stays declarative.
+
+The key insight: you don't need custom event types for this. Standard STATE_SNAPSHOT and STATE_DELTA events carry arbitrary JSON. Define a schema for your UI state and the agent populates it.
+
+This pattern also scales well: adding a new UI component just means teaching the agent a new state shape and adding the component to your render switch.
+-->
+
 ---
-layout: default
+layout: image
+image: https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&fit=crop&w=1920&q=80
 ---
 
 # Human-in-the-Loop
@@ -889,8 +1171,19 @@ agent.subscribe({
 </div>
 </div>
 
+<!--
+Human-in-the-loop is the safety valve for agentic systems. Before the agent takes a destructive or irreversible action — sending an email, submitting a form, executing a trade — it pauses and asks the user to confirm.
+
+The INTERRUPT event carries a message from the agent explaining what it needs. Your UI surfaces this however makes sense — a modal, an inline prompt, a form. The user responds, you resume the run with their answer as a new user message.
+
+The run resumes from exactly where it left off. The agent receives the user's answer and continues. No state is lost.
+
+This pattern is what separates a toy agent from a production one. Users trust agents that ask before acting. We'll implement this in Exercise 3.
+-->
+
 ---
-layout: default
+layout: image
+image: https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1920&q=80
 ---
 
 # Frontend vs Backend Tools
@@ -918,8 +1211,21 @@ layout: default
   The agent decides <em>what</em> to call — the protocol decides <em>where</em> it runs
 </div>
 
+<!--
+This is an important distinction that trips up developers new to AG-UI.
+
+Backend tools are your traditional tool-calling setup: the agent decides to call a tool, your server executes it, the result goes back to the agent. The frontend observes this via TOOL_CALL_START and TOOL_CALL_END events but doesn't execute anything.
+
+Frontend tools are different: they're defined in the browser and executed in the browser. The agent emits a tool call, AG-UI intercepts it client-side, runs your execute function locally, and sends the result back to the agent. No backend route needed.
+
+The critical insight: the agent doesn't know or care where a tool runs. It just emits a tool call. AG-UI and your application code decide whether to handle it server-side or client-side.
+
+This opens up powerful patterns: the agent can call renderChart and your browser mounts a chart component — no roundtrip to the server.
+-->
+
 ---
-layout: default
+layout: image
+image: https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1920&q=80
 ---
 
 # Backend Tools — Observe Calls
@@ -960,8 +1266,19 @@ agent.subscribe({
 </div>
 </div>
 
+<!--
+When you have existing backend tools — database queries, API calls, MCP server tools — you don't need to change any of that code to get visibility in the UI. You just subscribe to the tool lifecycle events.
+
+The pattern shown here builds a live list of tool calls in the UI. Each call gets a card that shows its name and status. As the agent streams arguments, the card updates. When the call completes, the card resolves.
+
+This is zero extra backend work. The events are emitted by the AG-UI framework automatically as the agent runs. You're just subscribing and rendering.
+
+For MCP tools specifically, the tool name maps directly to the MCP tool name — so your UI can show "Searching GitHub…" or "Querying Postgres…" with no additional configuration.
+-->
+
 ---
-layout: default
+layout: image
+image: https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1920&q=80
 ---
 
 # Frontend Tools — Execute in the Browser
@@ -1004,8 +1321,19 @@ await agent.runAgent({
 </div>
 </div>
 
+<!--
+Frontend tools give the agent direct access to browser capabilities — showing dialogs, updating the DOM, reading form values, accessing local storage.
+
+The tool definition looks identical to a backend tool: name, description, parameters. The only difference is the execute function, which runs in the browser. The AG-UI client intercepts the tool call, runs execute, and sends the JSON return value back to the agent as the tool result.
+
+The confirmAction example here is a natural human-in-the-loop pattern: the agent decides it needs confirmation, calls the tool, and waits. Your execute function shows a dialog and returns whether the user confirmed. The agent receives that result and decides what to do next.
+
+Because execute is just an async function, you can do anything the browser allows: mount components, call local APIs, read cookies — whatever you need.
+-->
+
 ---
-layout: default
+layout: image
+image: https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1920&q=80
 ---
 
 # Render Tools
@@ -1050,40 +1378,75 @@ await agent.runAgent({
 </div>
 </div>
 
+<!--
+Render tools are the most powerful frontend tool pattern. Instead of the agent just writing text, it actively mounts UI components.
+
+Think about a financial assistant at Rabobank. Instead of describing a loan offer in text, the agent calls renderLoanCard with the offer details. Your execute function mounts a ProductCard component with those props. The user sees a rich, interactive card — not a wall of text.
+
+The agent decides when and what to render based on context. The frontend just declares the available render tools. This is clean separation of concerns: the agent owns the logic, the frontend owns the presentation.
+
+This is arguably the most exciting AG-UI pattern for product teams. It means designers can build components and agents can use them without any additional API design work.
+-->
+
 ---
-layout: section
+layout: image
+image: https://images.unsplash.com/photo-1516116216624-53e697fedbea?auto=format&fit=crop&w=1920&q=80
 ---
 
 # Hands-on
 ## Let's build it
 
+<!--
+Theory is done. Now we build.
+
+Open your laptops, make sure you've cloned the workshop repo and run npm install. The exercises are in the labs/mortgage directory.
+
+We'll work through four exercises together. I'll demo each one first, then give you time to implement it. I'll be walking around to help. Don't hesitate to ask questions — that's what we're here for.
+-->
+
 ---
-layout: default
+layout: image
+image: https://images.unsplash.com/photo-1605379399642-870262d3d051?auto=format&fit=crop&w=1920&q=80
 ---
 
 # What We'll Build
 
 <div class="grid gap-4 mt-6" style="grid-template-columns: 1fr 1fr">
 <div class="card" v-click>
-  <span class="eyebrow">Exercise 1 · ~15 min</span>
+  <span class="eyebrow">Exercise 1</span>
   <strong>Connect</strong> — stream text from an agent in real time
 </div>
 <div class="card" v-click>
-  <span class="eyebrow">Exercise 2 · ~20 min</span>
+  <span class="eyebrow">Exercise 2</span>
   <strong>Tools</strong> — display tool calls as they happen
 </div>
 <div class="card" v-click>
-  <span class="eyebrow">Exercise 3 · ~25 min</span>
+  <span class="eyebrow">Exercise 3</span>
   <strong>Human-in-the-loop</strong> — pause, confirm, resume
 </div>
 <div class="card" v-click>
-  <span class="eyebrow">Exercise 4 · ~20 min</span>
+  <span class="eyebrow">Exercise 4</span>
   <strong>State sync</strong> — persist across page reloads
 </div>
 </div>
 
+<!--
+Four exercises, roughly 80 minutes of hands-on time total. Each one builds on the last.
+
+Exercise 1: Connect an HttpAgent, subscribe to events, stream text. This is your foundation — make sure this works before moving on.
+
+Exercise 2: Add tool call visibility. You'll see the agent searching for mortgage rates and eligibility data in real time.
+
+Exercise 3: Implement the human-in-the-loop interrupt flow. The agent will ask for confirmation before submitting a mortgage pre-approval.
+
+Exercise 4: Add state sync so the mortgage conversation survives a page reload.
+
+Each exercise has a README with step-by-step instructions and a solution branch if you get stuck. But try to solve it yourself first — the struggle is where the learning happens.
+-->
+
 ---
-layout: center
+layout: image
+image: https://images.unsplash.com/photo-1614729939124-032f0b56c9ce?auto=format&fit=crop&w=1920&q=80
 ---
 
 # Let's build something.
@@ -1091,3 +1454,11 @@ layout: center
 <p style="font-family: var(--font-mono); font-size: 0.9rem; letter-spacing: 0.1em; color: var(--taupe-light); margin-top: 1rem">
   AG-UI Workshop · Rabobank · 2026
 </p>
+
+<!--
+You now have everything you need: a solid understanding of LLMs, tools, MCP, and the five AG-UI primitives. And four exercises to put it into practice.
+
+One last thing before we start: if you finish all four exercises early, there's a bonus challenge in the repo — build your own render tool that mounts a mortgage comparison table. No instructions, just a blank file and a component to work with.
+
+Good luck. Let's build.
+-->
