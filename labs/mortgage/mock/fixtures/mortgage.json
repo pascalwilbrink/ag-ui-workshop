@@ -1,0 +1,456 @@
+{
+  "fixtures": [
+    {
+      "match": {
+        "userMessage": "Hi"
+      },
+      "response": {
+        "content": "Hi! I'm your Grey Fox Capital mortgage advisor. I can help you calculate how much you can borrow, compare mortgage types, and walk you through the key steps. What would you like to explore?"
+      }
+    },
+    {
+      "match": {
+        "userMessage": "Hello"
+      },
+      "response": {
+        "content": "Hello! Welcome to Grey Fox Capital. I can help you understand your mortgage options, estimate how much you can borrow, and explain the difference between annuity and linear mortgages. Where would you like to start?"
+      }
+    },
+    {
+      "match": {
+        "userMessage": "what can you do"
+      },
+      "response": {
+        "content": "I can help you with: calculating your maximum mortgage based on your income, explaining annuity vs. linear mortgages, showing an amortisation chart, comparing current market interest rates, and connecting you with one of our advisors. What would you like to know?"
+      }
+    },
+    {
+      "match": {
+        "userMessage": "we want to buy a house",
+        "sequenceIndex": 0
+      },
+      "response": {
+        "toolCalls": [
+          {
+            "name": "setBuyingTogether",
+            "arguments": {
+              "buyingTogether": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "match": {
+        "userMessage": "we want to buy a house",
+        "sequenceIndex": 1
+      },
+      "response": {
+        "content": "Great, I've noted that you're buying together! To give you an accurate estimate I'll need both of your gross annual incomes. What do you and your partner each earn per year?"
+      }
+    },
+    {
+      "match": {
+        "userMessage": "buying together",
+        "sequenceIndex": 0
+      },
+      "response": {
+        "toolCalls": [
+          {
+            "name": "setBuyingTogether",
+            "arguments": {
+              "buyingTogether": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "match": {
+        "userMessage": "buying together",
+        "sequenceIndex": 1
+      },
+      "response": {
+        "content": "Got it, buying together! What are both of your gross annual incomes?"
+      }
+    },
+    {
+      "match": {
+        "userMessage": "buying alone",
+        "sequenceIndex": 0
+      },
+      "response": {
+        "toolCalls": [
+          {
+            "name": "setBuyingTogether",
+            "arguments": {
+              "buyingTogether": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "match": {
+        "userMessage": "buying alone",
+        "sequenceIndex": 1
+      },
+      "response": {
+        "content": "Understood, buying on your own. What is your gross annual income?"
+      }
+    },
+    {
+      "match": {
+        "userMessage": "I earn 60000",
+        "sequenceIndex": 0
+      },
+      "response": {
+        "toolCalls": [
+          {
+            "name": "setIncome",
+            "arguments": {
+              "incomeA": 60000
+            }
+          }
+        ]
+      }
+    },
+    {
+      "match": {
+        "userMessage": "I earn 60000",
+        "sequenceIndex": 1
+      },
+      "response": {
+        "content": "Got it, €60,000 gross per year. Based on a 30-year annuity mortgage, you could borrow up to approximately €270,000. Would you like to see the full mortgage offer, or adjust the term and type first?"
+      }
+    },
+    {
+      "match": {
+        "userMessage": "I earn 75000",
+        "sequenceIndex": 0
+      },
+      "response": {
+        "toolCalls": [
+          {
+            "name": "setIncome",
+            "arguments": {
+              "incomeA": 75000
+            }
+          }
+        ]
+      }
+    },
+    {
+      "match": {
+        "userMessage": "I earn 75000",
+        "sequenceIndex": 1
+      },
+      "response": {
+        "content": "Thanks! With a €75,000 gross annual income and a 30-year annuity mortgage you could borrow around €337,500. Shall I show you the full offer, or would you like to tweak the term or type?"
+      }
+    },
+    {
+      "match": {
+        "userMessage": "annuity",
+        "sequenceIndex": 0
+      },
+      "response": {
+        "toolCalls": [
+          {
+            "name": "setMortgageType",
+            "arguments": {
+              "mortgageType": "annuity"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "match": {
+        "userMessage": "annuity",
+        "sequenceIndex": 1
+      },
+      "response": {
+        "content": "Mortgage type set to annuity. Your monthly payment will stay the same throughout the full term — predictable and easy to plan around. Want to see how the balance decreases over time?"
+      }
+    },
+    {
+      "match": {
+        "userMessage": "linear",
+        "sequenceIndex": 0
+      },
+      "response": {
+        "toolCalls": [
+          {
+            "name": "setMortgageType",
+            "arguments": {
+              "mortgageType": "linear"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "match": {
+        "userMessage": "linear",
+        "sequenceIndex": 1
+      },
+      "response": {
+        "content": "Mortgage type set to linear. You'll repay a fixed chunk of principal each month, so your payment decreases over time. The first years are more expensive, but you pay significantly less total interest. Want to see the installment breakdown?"
+      }
+    },
+    {
+      "match": {
+        "userMessage": "30 years",
+        "sequenceIndex": 0
+      },
+      "response": {
+        "toolCalls": [
+          {
+            "name": "setLoanTerm",
+            "arguments": {
+              "termYears": 30
+            }
+          }
+        ]
+      }
+    },
+    {
+      "match": {
+        "userMessage": "30 years",
+        "sequenceIndex": 1
+      },
+      "response": {
+        "content": "Loan term set to 30 years. Longer term means lower monthly payments, though you'll pay more total interest over the life of the mortgage. Shall I show you the amortisation chart?"
+      }
+    },
+    {
+      "match": {
+        "userMessage": "20 years",
+        "sequenceIndex": 0
+      },
+      "response": {
+        "toolCalls": [
+          {
+            "name": "setLoanTerm",
+            "arguments": {
+              "termYears": 20
+            }
+          }
+        ]
+      }
+    },
+    {
+      "match": {
+        "userMessage": "20 years",
+        "sequenceIndex": 1
+      },
+      "response": {
+        "content": "Loan term set to 20 years. A good balance between monthly payment and total interest paid. Want to see the offer?"
+      }
+    },
+    {
+      "match": {
+        "userMessage": "10 years",
+        "sequenceIndex": 0
+      },
+      "response": {
+        "toolCalls": [
+          {
+            "name": "setLoanTerm",
+            "arguments": {
+              "termYears": 10
+            }
+          }
+        ]
+      }
+    },
+    {
+      "match": {
+        "userMessage": "10 years",
+        "sequenceIndex": 1
+      },
+      "response": {
+        "content": "Loan term set to 10 years. Highest monthly payment, but you'll be mortgage-free fastest and pay the least total interest. Shall I show you the offer?"
+      }
+    },
+    {
+      "match": {
+        "userMessage": "show me the offer"
+      },
+      "response": {
+        "toolCalls": [
+          {
+            "name": "showMortgageOffer",
+            "arguments": {
+              "buyingTogether": true,
+              "incomeA": 60000,
+              "incomeB": 50000,
+              "termYears": 30,
+              "mortgageType": "annuity"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "match": {
+        "userMessage": "show amortisation"
+      },
+      "response": {
+        "toolCalls": [
+          {
+            "name": "showAmortisationChart",
+            "arguments": {
+              "mortgageAmount": 405000,
+              "termYears": 30,
+              "mortgageType": "annuity"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "match": {
+        "userMessage": "show payment breakdown"
+      },
+      "response": {
+        "toolCalls": [
+          {
+            "name": "showInstallmentChart",
+            "arguments": {
+              "mortgageAmount": 405000,
+              "termYears": 30,
+              "mortgageType": "annuity"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "match": {
+        "userMessage": "market rates",
+        "sequenceIndex": 0
+      },
+      "response": {
+        "toolCalls": [
+          {
+            "name": "fetchMarketRates",
+            "arguments": {}
+          }
+        ]
+      }
+    },
+    {
+      "match": {
+        "userMessage": "market rates",
+        "sequenceIndex": 1
+      },
+      "response": {
+        "toolCalls": [
+          {
+            "name": "showRateComparison",
+            "arguments": {
+              "rates": [
+                {
+                  "term": 10,
+                  "type": "annuity",
+                  "rate": 3.52
+                },
+                {
+                  "term": 10,
+                  "type": "linear",
+                  "rate": 3.48
+                },
+                {
+                  "term": 20,
+                  "type": "annuity",
+                  "rate": 3.78
+                },
+                {
+                  "term": 20,
+                  "type": "linear",
+                  "rate": 3.74
+                },
+                {
+                  "term": 30,
+                  "type": "annuity",
+                  "rate": 3.95
+                },
+                {
+                  "term": 30,
+                  "type": "linear",
+                  "rate": 3.91
+                }
+              ],
+              "currentTerm": null,
+              "currentType": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "match": {
+        "userMessage": "what is NHG"
+      },
+      "response": {
+        "content": "NHG (Nationale Hypotheek Garantie) is a government-backed guarantee that protects lenders if you can't meet payments due to job loss, divorce, or disability. In return lenders offer a lower rate — typically a 0.5–0.7% discount. NHG applies to mortgages up to €435,000 in 2025. You pay a one-off premium of 0.6% of the mortgage amount, which is usually added to the loan itself."
+      }
+    },
+    {
+      "match": {
+        "userMessage": "what documents do I need"
+      },
+      "response": {
+        "content": "For a mortgage application you'll typically need: a valid ID, payslips from the last 3 months, an employer statement (werkgeversverklaring), last year's annual income statement (jaaropgave), bank statements from the last 3 months, and the signed purchase agreement (koopakte) once you have one. If you're self-employed, add 3 years of annual accounts and a recent income declaration from your accountant."
+      }
+    },
+    {
+      "match": {
+        "userMessage": "schedule a meeting"
+      },
+      "response": {
+        "toolCalls": [
+          {
+            "name": "showActionPanel",
+            "arguments": {
+              "message": "Ready to take the next step? Schedule a free introductory meeting with one of our advisors."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "match": {
+        "userMessage": "reset",
+        "sequenceIndex": 0
+      },
+      "response": {
+        "toolCalls": [
+          {
+            "name": "clearSettings",
+            "arguments": {}
+          }
+        ]
+      }
+    },
+    {
+      "match": {
+        "userMessage": "reset",
+        "sequenceIndex": 1
+      },
+      "response": {
+        "content": "All settings have been cleared. Start fresh whenever you're ready — just tell me your income and preferences."
+      }
+    },
+    {
+      "match": {
+        "userMessage": ".*"
+      },
+      "response": {
+        "content": "I don't know what to answer. Check mortgage.json for possible questions."
+      }
+    }
+  ]
+}

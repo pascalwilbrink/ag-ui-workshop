@@ -1,0 +1,12 @@
+{
+  "name": "mortgage-mock",
+  "version": "1.0.0",
+  "description": "AiMock server for offline development and demos",
+  "type": "module",
+  "scripts": {
+    "dev": "aimock --config aimock.json --port 4010"
+  },
+  "dependencies": {
+    "@copilotkit/aimock": "latest"
+  }
+}

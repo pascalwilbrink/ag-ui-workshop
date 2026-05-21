@@ -1,0 +1,474 @@
+/**
+ * AG-UI Workshop — Slidev Theme
+ * Inspired by: flowing liquid forms, deep purple luminescence, warm taupe
+ * Background: #2c3134
+ */
+
+/* ─── Google Fonts ─────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+
+/* ─── Design Tokens ─────────────────────────────────────────────────────────── */
+:root {
+  /* Core palette */
+  --bg:            #0f1115;
+  --bg-deep:       #08090a;
+  --bg-card:       rgba(25, 28, 35, 0.4);
+  --bg-card-hover: rgba(40, 45, 55, 0.6);
+
+  /* Purple spectrum — pulled from the image */
+  --purple-glow:   #9b3fff;
+  --purple-mid:    #6d28d9;
+  --purple-dark:   #3b1a6e;
+  --purple-soft:   #c084fc;
+
+  /* Taupe / warm neutral — the right-side tones in the image */
+  --taupe:         #a89b8c;
+  --taupe-light:   #c8bdb3;
+  --taupe-dark:    #6b6059;
+
+  /* Text */
+  --text-primary:  #f0ece8;
+  --text-secondary:#a89b8c;
+  --text-muted:    #6b6059;
+  --text-code:     #c084fc;
+
+  /* Accents */
+  --accent:        #9b3fff;
+  --accent-warm:   #c8bdb3;
+  --accent-glow:   rgba(155, 63, 255, 0.35);
+
+  /* Typography */
+  --font-display:  'Inter', sans-serif;
+  --font-body:     'Inter', sans-serif;
+  --font-mono:     'JetBrains Mono', monospace;
+
+  /* Spacing rhythm */
+  --slide-padding: 3.5rem;
+}
+
+/* ─── Base Slide ────────────────────────────────────────────────────────────── */
+.slidev-layout:not([style*="background-image"]) {
+  background: radial-gradient(circle at 100% 0%, #1c1826 0%, var(--bg) 60%);
+}
+.slidev-layout {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+/* Darken slides with background images for text readability */
+.slidev-layout[style*="background-image"],
+.slidev-layout.image {
+  box-shadow: inset 0 0 0 3000px rgba(10, 12, 16, 0.82) !important;
+}
+
+/* Subtle noise grain overlay for depth */
+.slidev-layout::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── Cover / Title Layout ──────────────────────────────────────────────────── */
+.slidev-layout.cover,
+.slidev-layout.intro {
+  background: radial-gradient(circle at 50% 100%, #151020 0%, var(--bg-deep) 70%);
+  background-color: var(--bg-deep);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--slide-padding);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Flowing glow blob — top-left purple, echoing the image */
+.slidev-layout.cover::after {
+  content: '';
+  position: absolute;
+  top: -15%;
+  left: -10%;
+  width: 65%;
+  height: 80%;
+  background: radial-gradient(ellipse at 30% 40%, var(--purple-glow) 0%, var(--purple-dark) 45%, transparent 70%);
+  opacity: 0.45;
+  border-radius: 50% 60% 70% 40% / 50% 40% 60% 70%;
+  filter: blur(48px);
+  pointer-events: none;
+  animation: morphBlob 12s ease-in-out infinite alternate;
+}
+
+/* Warm taupe accent blob — bottom-right, echoing the image's right side */
+.slidev-layout.cover .taupe-blob {
+  position: absolute;
+  bottom: -10%;
+  right: -5%;
+  width: 45%;
+  height: 65%;
+  background: radial-gradient(ellipse at 60% 60%, var(--taupe) 0%, var(--taupe-dark) 50%, transparent 75%);
+  opacity: 0.2;
+  border-radius: 60% 40% 50% 70% / 40% 60% 50% 60%;
+  filter: blur(56px);
+  pointer-events: none;
+}
+
+@keyframes morphBlob {
+  0%   { border-radius: 50% 60% 70% 40% / 50% 40% 60% 70%; transform: scale(1)   rotate(0deg); }
+  50%  { border-radius: 70% 40% 50% 60% / 60% 70% 40% 50%; transform: scale(1.05) rotate(3deg); }
+  100% { border-radius: 40% 70% 60% 50% / 70% 50% 60% 40%; transform: scale(0.97) rotate(-2deg); }
+}
+
+/* ─── Headings ──────────────────────────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 3.6rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  /* Luminous purple gradient on the title text */
+  background: linear-gradient(
+    135deg,
+    var(--text-primary)   0%,
+    var(--purple-soft)   55%,
+    var(--taupe-light)  100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+h3 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--purple-soft);
+}
+
+/* ─── Cover subtitle / eyebrow ─────────────────────────────────────────────── */
+.slidev-layout.cover p {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--taupe-light);
+  margin-top: 1.5rem;
+}
+
+/* ─── Section divider layout ────────────────────────────────────────────────── */
+.slidev-layout.section {
+  background-color: var(--bg-deep);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: var(--slide-padding);
+  position: relative;
+  overflow: hidden;
+}
+
+.slidev-layout.section h1 {
+  font-size: 4rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Vertical glowing line accent */
+.slidev-layout.section::after {
+  content: '';
+  position: absolute;
+  left: 2rem;
+  top: 10%;
+  height: 80%;
+  width: 3px;
+  background: linear-gradient(to bottom, transparent, var(--purple-glow), transparent);
+  border-radius: 2px;
+  opacity: 0.7;
+}
+
+/* ─── Default content layout ────────────────────────────────────────────────── */
+.slidev-layout.default {
+  padding: var(--slide-padding);
+  position: relative;
+}
+
+/* Top accent rule */
+.slidev-layout.default::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: var(--slide-padding);
+  right: var(--slide-padding);
+  height: 1px;
+  background: linear-gradient(to right, var(--purple-glow), transparent);
+  opacity: 0.4;
+}
+
+/* ─── Two-column layout ─────────────────────────────────────────────────────── */
+.slidev-layout.two-cols {
+  padding: var(--slide-padding);
+  gap: 2.5rem;
+}
+
+.slidev-layout.two-cols > div {
+  position: relative;
+}
+
+/* ─── Lists ─────────────────────────────────────────────────────────────────── */
+ul, ol {
+  padding-left: 1.4rem;
+}
+
+li {
+  margin-bottom: 0.6rem;
+  color: var(--text-primary);
+}
+
+/* Custom bullet — purple glow dot */
+ul li::marker {
+  color: var(--purple-glow);
+}
+
+/* ─── Code blocks ───────────────────────────────────────────────────────────── */
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  color: var(--text-code);
+  background: rgba(155, 63, 255, 0.12);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  border: 1px solid rgba(155, 63, 255, 0.2);
+}
+
+pre {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  background: var(--bg-deep) !important;
+  border: 1px solid rgba(155, 63, 255, 0.25);
+  border-radius: 10px;
+  padding: 1.4rem 1.6rem;
+  overflow-x: auto;
+  box-shadow:
+    0 0 0 1px rgba(155, 63, 255, 0.1),
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--text-primary);
+}
+
+/* ─── Blockquote ────────────────────────────────────────────────────────────── */
+blockquote {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--taupe-light);
+  border-left: 3px solid var(--purple-glow);
+  padding-left: 1.4rem;
+  margin: 1.5rem 0;
+  opacity: 0.9;
+}
+
+/* ─── Cards / callout boxes ─────────────────────────────────────────────────── */
+.card {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(155, 63, 255, 0.15);
+  border-radius: 16px;
+  padding: 1.4rem 1.6rem;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.card:hover {
+  background: var(--bg-card-hover);
+  border-color: rgba(155, 63, 255, 0.4);
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 40px rgba(155, 63, 255, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Purple highlight card */
+.card-accent {
+  background: linear-gradient(135deg, rgba(109, 40, 217, 0.25), rgba(59, 26, 110, 0.1));
+  border-color: rgba(155, 63, 255, 0.4);
+  box-shadow:
+    0 8px 32px rgba(109, 40, 217, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* ─── Tags / badges ─────────────────────────────────────────────────────────── */
+.badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--purple-soft);
+  background: rgba(155, 63, 255, 0.12);
+  border: 1px solid rgba(155, 63, 255, 0.3);
+  border-radius: 4px;
+  padding: 0.2em 0.6em;
+}
+
+/* ─── Links ─────────────────────────────────────────────────────────────────── */
+a {
+  color: var(--purple-soft);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(192, 132, 252, 0.3);
+  transition: color 0.2s, border-color 0.2s;
+}
+
+a:hover {
+  color: var(--purple-glow);
+  border-color: var(--purple-glow);
+}
+
+/* ─── Tables ────────────────────────────────────────────────────────────────── */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+th {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--purple-soft);
+  border-bottom: 1px solid rgba(155, 63, 255, 0.3);
+  padding: 0.75rem 1rem;
+  text-align: left;
+}
+
+td {
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tr:hover td {
+  background: rgba(155, 63, 255, 0.05);
+}
+
+/* ─── Slide number ──────────────────────────────────────────────────────────── */
+.slidev-page-number {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+
+/* ─── Progress bar ──────────────────────────────────────────────────────────── */
+.slidev-progress {
+  background: linear-gradient(to right, var(--purple-glow), var(--purple-soft));
+  height: 2px;
+}
+
+/* ─── Presenter notes ───────────────────────────────────────────────────────── */
+.slidev-note {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+/* ─── Utility classes ───────────────────────────────────────────────────────── */
+
+/* Eyebrow / overline label */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--purple-soft);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+/* Highlighted text */
+.highlight {
+  color: var(--purple-soft);
+  font-weight: 600;
+}
+
+.highlight-warm {
+  color: var(--taupe-light);
+  font-weight: 600;
+}
+
+/* Glow text effect */
+.glow {
+  text-shadow:
+    0 0 20px var(--accent-glow),
+    0 0 60px rgba(155, 63, 255, 0.2);
+}
+
+/* Mono label */
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  color: var(--text-code);
+}
+
+/* Divider */
+.divider {
+  height: 1px;
+  background: linear-gradient(to right, var(--purple-glow), transparent);
+  opacity: 0.3;
+  margin: 1.5rem 0;
+}
+
+/* Large display number */
+.display-num {
+  font-family: var(--font-display);
+  font-size: 6rem;
+  font-weight: 800;
+  line-height: 1;
+  background: linear-gradient(135deg, var(--purple-glow), var(--taupe-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Transitions ───────────────────────────────────────────────────────────── */
+.slidev-vclick-target {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.slidev-vclick-hidden {
+  opacity: 0;
+  transform: translateY(8px);
+}
